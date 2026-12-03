@@ -17,7 +17,7 @@
 <p id="msg" class="out"></p><div id="list" class="grid" style="grid-template-columns:1fr"></div>
 <h2 style="margin-top:30px">Changelog</h2>
 <form class="f card" id="cf"><h3 id="cft">Neuer Eintrag</h3>
-<details><summary>Fertigen Discord-Text einfügen (wird automatisch zerlegt)</summary><textarea id="cimp" rows="6" placeholder="# 🆕 Ingame Changelog&#10;# Titel&#10;Einleitung&#10;## 🛠️ Was ist neu?&#10;* Punkt"></textarea><button type="button" class="btn2" id="cimpb">Übernehmen</button></details>
+<details><summary>Fertigen Discord-Text einfügen (wird automatisch zerlegt)</summary><textarea id="cimp" rows="6" placeholder="-# ━━━━━━━━placeholder="# 🆕 Ingame Changelog&#10;# Titel&#10;Einleitung&#10;## 🛠️ Was ist neu?&#10;* Punkt"#10;# 🆕 Ingame Changelogplaceholder="# 🆕 Ingame Changelog&#10;# Titel&#10;Einleitung&#10;## 🛠️ Was ist neu?&#10;* Punkt"#10;## 🧱 Titelplaceholder="# 🆕 Ingame Changelog&#10;# Titel&#10;Einleitung&#10;## 🛠️ Was ist neu?&#10;* Punkt"#10;-# 📅 03.12.2026  ·  🏷️ Version 1.2.0placeholder="# 🆕 Ingame Changelog&#10;# Titel&#10;Einleitung&#10;## 🛠️ Was ist neu?&#10;* Punkt"#10;> Einleitungplaceholder="# 🆕 Ingame Changelog&#10;# Titel&#10;Einleitung&#10;## 🛠️ Was ist neu?&#10;* Punkt"#10;### 🛠️ Was ist neu?placeholder="# 🆕 Ingame Changelog&#10;# Titel&#10;Einleitung&#10;## 🛠️ Was ist neu?&#10;* Punkt"#10;* Punkt"></textarea><button type="button" class="btn2" id="cimpb">Übernehmen</button></details>
 <div class="row2"><label>Kopfzeile<input id="ch" maxlength="60" value="Ingame Changelog"></label><label>Datum<input type="date" id="cd" required></label></div>
 <label>Titel (Emoji und Discord-Emojis wie &lt;:name:id&gt; sind erlaubt)<input id="ct" maxlength="150" required placeholder="z. B. Sonderangebot zum Goldrausch"></label>
 <label>Einleitung<textarea id="ci" rows="3" maxlength="1200"></textarea></label>
@@ -60,14 +60,25 @@ function secBox(t='',items=[]){const w=h('div',{class:'card',style:'margin:8px 0
  w.append(ti,ta,h('button',{type:'button',class:'btn2',onclick:()=>w.remove()},'Abschnitt entfernen'));w.ti=ti;w.ta=ta;return w}
 const secs=()=>[...$('#csecs').children].map(w=>({title:w.ti.value.trim(),items:w.ta.value.split('\n').map(x=>x.replace(/^\s*[*\-•]\s+/,'').trim()).filter(Boolean)})).filter(x=>x.title&&x.items.length);
 $('#cadd').onclick=()=>$('#csecs').append(secBox());
-function parseDc(t){const o={heading:'Ingame Changelog',title:'',intro:'',sections:[]};let sec=null,intro=[],seenTitle=false,first=true;
- for(let l of t.split('\n')){l=l.replace(/\s+$/,'');if(!l.trim()||/^<@&?\d+>\s*$/.test(l.trim()))continue;
-  let m;if((m=l.match(/^##\s+(.*)/))){sec={title:m[1].trim(),items:[]};o.sections.push(sec);continue}
-  if((m=l.match(/^#\s+(.*)/))){const x=m[1].trim();if(first&&/changelog/i.test(x)){o.heading=x.replace(/^\p{Extended_Pictographic}\uFE0F?\s*/u,'')||o.heading;first=false;continue}first=false;if(!seenTitle){o.title=x.replace(/\s+/g,' ');seenTitle=true}continue}
-  first=false;if(sec){if((m=l.match(/^\s*[*\-•]\s+(.*)/)))sec.items.push(m[1].trim());else if(sec.items.length)sec.items[sec.items.length-1]+=' '+l.trim()}else intro.push(l.trim())}
+function parseDc(t){
+ /* Liest beide Discord-Designs: neu (## Titel, ### Abschnitte, -# Datum/Version, > Einleitung) und alt (# Titel, ## Abschnitte). */
+ const o={heading:'Ingame Changelog',title:'',intro:'',date:'',version:'',sections:[]};let sec=null,intro=[],seenTitle=false,first=true;
+ const nu=/^###\s/m.test(t);const strip=x=>x.replace(/^\p{Extended_Pictographic}\uFE0F?\s*/u,'');
+ for(let l of t.split('\n')){l=l.replace(/\s+$/,'');const k=l.trim();
+  if(!k||/^<@&?\d+>\s*$/.test(k)||/^[-*_━─═\s#]+$/.test(k)&&!/\w/.test(k))continue;
+  let m;
+  if((m=k.match(/^-#\s+(.*)/))){const x=m[1];let d;if((d=x.match(/(\d{1,2})\.(\d{1,2})\.(\d{4})/)))o.date=d[3]+'-'+d[2].padStart(2,'0')+'-'+d[1].padStart(2,'0');else if((d=x.match(/(\d{4})-(\d{2})-(\d{2})/)))o.date=d[0];
+   let v;if((v=x.match(/(?:version|v)\s*([0-9]+(?:\.[0-9]+){1,3})/i)))o.version=v[1];continue}
+  if((m=k.match(/^#{1,3}\s+(.*)/))){const lv=k.match(/^#+/)[0].length,x=m[1].trim();
+   const isSec=nu?lv===3:lv===2,isTitle=nu?lv===2:lv===1;
+   if(isSec){sec={title:x,items:[]};o.sections.push(sec);continue}
+   if(lv===1&&first&&/changelog/i.test(x)){o.heading=strip(x)||o.heading;first=false;continue}
+   first=false;if(isTitle&&!seenTitle){o.title=x.replace(/\s+/g,' ');seenTitle=true}continue}
+  first=false;const q=k.replace(/^>\s?/,'');
+  if(sec){if((m=q.match(/^[*\-•]\s+(.*)/)))sec.items.push(m[1].trim());else if(sec.items.length)sec.items[sec.items.length-1]+=' '+q.trim()}else intro.push(q.trim())}
  o.intro=intro.join('\n');return o}
 function setForm(c){$('#ch').value=c.heading||'Ingame Changelog';$('#cd').value=c.date||new Date().toISOString().slice(0,10);$('#ct').value=c.title||'';$('#ci').value=c.intro||'';$('#cv').value=c.version||'';$('#csecs').replaceChildren(...(c.sections||[]).map(x=>secBox(x.title,x.items)))}
-$('#cimpb').onclick=()=>{const o=parseDc($('#cimp').value);if(!o.title&&!o.sections.length){say('Kein Changelog-Text erkannt.',1);return}setForm({...o,date:$('#cd').value});say('Text übernommen. Prüfe die Felder und speichere.')};
+$('#cimpb').onclick=()=>{const o=parseDc($('#cimp').value);if(!o.title&&!o.sections.length){say('Kein Changelog-Text erkannt.',1);return}setForm({...o,date:o.date||$('#cd').value});say('Text übernommen'+(o.date?' (Datum '+o.date+(o.version?', Version '+o.version:'')+')':'')+'. Prüfe die Felder und speichere.')};
 async function loadLog(){try{logs=await api('/changelog');drawLog()}catch(x){say(x.message,1)}}
 function drawLog(){$('#clist').replaceChildren(...logs.map(c=>h('div',{class:'card ev'},h('b',{},c.title),h('p',{},c.date+(c.version?' · '+c.version:'')),h('div',{class:'fl'},h('button',{class:'btn2',onclick:()=>cfill(c)},'Bearbeiten'),h('button',{class:'danger',onclick:()=>cdel(c)},'Löschen')))))}
 function cfill(c){cedit=c.id;$('#cft').textContent='Eintrag bearbeiten';$('#ccx').hidden=false;setForm(c);$('#cf').scrollIntoView({behavior:'smooth'})}

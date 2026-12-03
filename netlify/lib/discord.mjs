@@ -38,12 +38,27 @@ export function eventEmbed(ev) {
   };
 }
 
-/** Changelog als Discord-Text (Markdown) in Nachrichten à max. 1900 Zeichen, an Abschnittsgrenzen geteilt. */
+/**
+ * Changelog im XuroSMP-Design als Discord-Text (Markdown), Nachrichten à max. 1900 Zeichen, an Abschnittsgrenzen geteilt.
+ * Aufbau (Gegenstück: parseDc in admin.html - Text aus Discord einfügen übernimmt alles automatisch):
+ *   -# ━━━━ (Trennlinie)
+ *   # 🆕 Ingame Changelog            Überschrift
+ *   <@&Rolle>                        Ping (optional)
+ *   ## 🧱 Titel                      Titel des Updates
+ *   -# 📅 03.12.2026  ·  🏷️ Version 1.2.0
+ *   > Einleitung                     (optional)
+ *   ### 🛠️ Was ist neu?             Abschnitt
+ *   * Punkt
+ */
+export const DC_LINE = "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━";
 export function changelogMessages(c, withPing = true) {
-  const head = `# 🆕 ${c.heading || "Ingame Changelog"}\n\n` + (withPing && env("DISCORD_PING_ROLE_ID") ? `<@&${env("DISCORD_PING_ROLE_ID")}>\n` : "")
-    + `# ${c.title}${c.version ? " (" + c.version + ")" : ""}` + (c.intro ? `\n${c.intro}` : "");
+  const [y, m, d] = String(c.date || "").split("-");
+  const meta = `-# 📅 ${y ? `${d}.${m}.${y}` : "-"}${c.version ? `  ·  🏷️ Version ${String(c.version).replace(/^v\s*/i, "")}` : ""}`;
+  const head = `-# ${DC_LINE}\n# 🆕 ${c.heading || "Ingame Changelog"}\n` + (withPing && env("DISCORD_PING_ROLE_ID") ? `<@&${env("DISCORD_PING_ROLE_ID")}>\n` : "")
+    + `## ${c.title}\n${meta}` + (c.intro ? "\n" + String(c.intro).split("\n").map((l) => "> " + l).join("\n") : "");
   const blocks = [head];
-  for (const sec of c.sections || []) blocks.push(`## ${sec.title}\n` + (sec.items || []).map((x) => "* " + x).join("\n"));
+  for (const sec of c.sections || []) blocks.push(`### ${sec.title}\n` + (sec.items || []).map((x) => "* " + x).join("\n"));
+  blocks.push(`-# 🌐 Alle Updates: ${site()}/changelog`);
   const msgs = [];
   let cur = "";
   const push = (t) => { if ((cur + "\n" + t).length > 1900 && cur) { msgs.push(cur); cur = t; } else cur = cur ? cur + "\n" + t : t; };
