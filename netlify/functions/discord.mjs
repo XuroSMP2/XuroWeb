@@ -4,6 +4,7 @@ import { getStore } from "@netlify/blobs";
 import { createPublicKey, verify } from "node:crypto";
 import { env, site, COLOR, eventEmbed, changelogMessages } from "../lib/discord.mjs";
 import { DOORS, PERFECT, adventState } from "../lib/advent.mjs";
+import * as F from "../lib/features.mjs";
 
 export const config = { path: "/api/discord" };
 
@@ -81,6 +82,45 @@ const handlers = {
     return reply({ title: "🏆 Top 10 – " + { money: "Geld", kills: "Kills", crystals: "Stars", gems: "Gems", playtime: "Spielzeit", deaths: "Tode" }[k], color: COLOR.main, url: site() + "/stats",
       description: rows.map((p, n) => `${medal[n] || `**${n + 1}.**`} ${p.name} – ${fmt(p)}`).join("\n") });
   },
+  async hilfe() {
+    return reply({ title: "🤖 XuroBot", color: COLOR.main, url: site(), description: "Alles, was ich kann:", fields: [
+      { name: "Server", value: "`/status` `/ip` `/season` `/regeln` `/wiki` `/raenge`" },
+      { name: "Spieler und Bestenlisten", value: "`/top` `/spieler` `/clans` `/clan`" },
+      { name: "Events und News", value: "`/events` `/changelog` `/advent`" },
+      { name: "Community", value: "`/vorschlag` `/umfrage`" },
+      { name: "Team", value: "`/gewinnspiel` `/ticketpanel` `/livestatus` `/ankuendigung`" },
+    ] });
+  },
+  async season() {
+    return reply({ title: "👑 " + env("SEASON_NAME", "Season 2 · Die Krone der Leere"), color: COLOR.main, url: site() + "/season",
+      description: "Neue Season, neues Glück: Geld, Stars, Stats und Upgrades starten bei allen von vorn. Ränge, Gems und Homes bleiben.\nAlle Infos: " + site() + "/season" });
+  },
+  async raenge() {
+    return reply({ title: "🏅 Die 12 Ränge", color: COLOR.main, url: site() + "/wiki#raenge", description:
+      "**Spieler** → **Premium** → **VIP** → **Media** → **Famous**\n\nTeam: **Mod** → **SrMod** → **Admin** → **SrAdmin** → **Tester** → **Dev** → **Owner**\n\n" +
+      "• **Premium**: Chat-Farben und Amboss-Farben\n• **VIP**: dazu Fett/Kursiv im Chat, Fly, Heal, Craft\n• **Media**: dazu Hex-Farben (`&#ff8800`)\n• **Famous**: für bekannte Creator\n\nPremium und VIP gibt es im Gem-Shop. Details: " + site() + "/wiki#raenge" });
+  },
+  async clans(store) {
+    const s = await snapshot(store);
+    const rows = [...(s?.clans || [])].sort((a, b) => (b.kills || 0) - (a.kills || 0)).slice(0, 10);
+    if (!rows.length) return reply({ title: "🛡️ Clans", color: COLOR.warn, description: "Noch keine Serverdaten empfangen." });
+    const medal = ["🥇", "🥈", "🥉"];
+    return reply({ title: "🛡️ Top-Clans", color: COLOR.main, url: site() + "/stats", description: rows.map((c, n) => `${medal[n] || `**${n + 1}.**`} ${c.name}${c.tag ? ` [${c.tag}]` : ""} – ${num(c.kills)} Kills`).join("\n") });
+  },
+  async clan(store, i) {
+    const n = String(opt(i, "name") || "").toLowerCase(), s = await snapshot(store);
+    const c = s?.clans?.find((x) => String(x.name).toLowerCase() === n || String(x.tag || "").toLowerCase() === n);
+    if (!c) return text("Diesen Clan kenne ich nicht.", 64);
+    const f = [["Kills", c.kills], ["Mitglieder", c.members?.length ?? c.memberCount], ["Leader", c.leader?.name ?? c.leader]].filter((x) => x[1] !== undefined && x[1] !== null)
+      .map(([name, v]) => ({ name, value: typeof v === "number" ? num(v) : String(v), inline: true }));
+    return reply({ title: `🛡️ ${c.name}${c.tag ? ` [${c.tag}]` : ""}`, color: COLOR.main, fields: f, url: site() + "/stats" });
+  },
+  vorschlag: (store, i) => F.vorschlag(store, i),
+  umfrage: (store, i) => F.umfrage(store, i),
+  gewinnspiel: (store, i) => F.gewinnspiel(store, i),
+  ticketpanel: (store, i) => F.ticketPanel(store, i),
+  livestatus: (store, i) => F.livestatus(store, i),
+  ankuendigung: (store, i) => F.ankuendigung(store, i),
   async spieler(store, i) {
     const n = String(opt(i, "name") || "").toLowerCase().replace(/^\./, ""), s = await snapshot(store);
     const p = s?.players?.find((x) => String(x.name).toLowerCase().replace(/^\./, "") === n);
@@ -101,7 +141,10 @@ export default async (req) => {
   if (i.type === 2) {
     const h = handlers[i.data?.name];
     if (!h) return text("Diesen Befehl kenne ich nicht.", 64);
-    try { return await h(getStore("xurosmp"), i); } catch (e) { return text("Da ist etwas schiefgelaufen. Versuch es gleich noch einmal.", 64); }
+    try { return await h(getStore("xurosmp"), i); } catch (e) { console.error("Befehl:", i.data?.name, e.message); return text("Da ist etwas schiefgelaufen. Versuch es gleich noch einmal.", 64); }
+  }
+  if (i.type === 3) {
+    try { return await F.component(getStore("xurosmp"), i); } catch (e) { console.error("Button:", e.message); return text("Das hat nicht geklappt. Versuch es gleich noch einmal.", 64); }
   }
   return new Response("ok");
 };

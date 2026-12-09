@@ -32,7 +32,11 @@ Die Seite liest ihre Daten über `netlify/functions/stats.mjs`. Der API-Key blei
 **Changelog:** `/changelog` (öffentlich) und Verwaltung unter `/admin`. Aufbau wie ein Discord-Text: Kopfzeile (`# 🆕 Ingame Changelog`), Rollen-Ping, Titel, Einleitung und beliebige Abschnitte (`## 🛠️ Was ist neu?`) mit Aufzählungen. Einen fertigen Discord-Text kannst du im Admin einfügen, er wird automatisch zerlegt. Der Bot postet ihn im gleichen Format (lange Texte werden an Abschnittsgrenzen auf mehrere Nachrichten verteilt).
 **Events:** Events aus `/admin` landen automatisch im Discord-Event-Tab und als Nachricht im Event-Kanal (Änderungen/Löschen werden mitgezogen). 1 Stunde vorher und beim Start kommt eine Erinnerung.
 **Advent:** Vom 1.–24.12. gibt es um Mitternacht (Berlin) automatisch einen Post „Türchen N ist offen".
-**Slash-Befehle:** `/events /changelog /status /ip /advent /regeln /wiki /top /spieler`.
+**Slash-Befehle:** `/hilfe /status /ip /season /raenge /regeln /wiki /top /spieler /clans /clan /events /changelog /advent /vorschlag /umfrage`.
+**Nur für das Team** (Recht „Server verwalten“): `/gewinnspiel /ticketpanel /livestatus /ankuendigung`.
+**Automatisch:** Gewinnspiele ziehen, Live-Status aktualisieren, Ticket-Kanäle aufräumen (alle 5 Minuten) und sonntags 18 Uhr der Wochenrückblick (Top 3) im News-Kanal.
+
+Buttons (Umfragen, Vorschläge, Gewinnspiele, Tickets) laufen über denselben Interactions-Endpoint, es ist nichts Zusätzliches einzurichten. Neue Befehle erscheinen nach **Slash-Befehle registrieren** im `/admin`.
 
 ### Einrichtung
 1. https://discord.com/developers/applications → *New Application*. Unter **Bot**: Token erzeugen (`DISCORD_BOT_TOKEN`). Unter **General Information**: *Application ID* (`DISCORD_APP_ID`) und *Public Key* (`DISCORD_PUBLIC_KEY`) kopieren.
@@ -51,6 +55,12 @@ Die Seite liest ihre Daten über `netlify/functions/stats.mjs`. Der API-Key blei
 | `DISCORD_PING_ROLE_ID` | optional | Rolle, die bei Events/Updates gepingt wird |
 | `DISCORD_GUILD_ID` | optional | Standard: dein Server |
 | `SERVER_IP` | optional | Standard: xurosmp.daronlo.com |
+| `DISCORD_SUGGESTIONS_CHANNEL_ID` | optional | Kanal für `/vorschlag` (sonst der Kanal, in dem der Befehl genutzt wird) |
+| `DISCORD_SUPPORT_ROLE_ID` | optional | Team-Rolle, die Tickets sieht und gepingt wird |
+| `DISCORD_TICKET_CATEGORY_ID` | optional | Kategorie, in der Ticket-Kanäle entstehen |
+| `SEASON_NAME` | optional | Name für `/season`, Standard: Season 2 · Die Krone der Leere |
+
+Für Tickets braucht der Bot zusätzlich die Rechte *Manage Channels* und *Manage Roles* (Kanäle mit privaten Rechten anlegen). Neu laden: Bot mit dem erweiterten Link erneut einladen oder die Rollenrechte des Bots anpassen.
 
 5. Developer Portal → General Information → **Interactions Endpoint URL**: `https://DEINE-SEITE.netlify.app/api/discord` (Discord prüft sie sofort).
 6. `/admin` öffnen: im Bereich *Discord* erst **Testnachricht senden**, dann **Slash-Befehle registrieren**.
