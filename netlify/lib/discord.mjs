@@ -147,42 +147,9 @@ export async function removeChangelogMessage(c) {
 }
 
 // ---------- Slash-Befehle ----------
-export const COMMANDS = [
-  { name: "events", description: "Zeigt die nächsten XuroSMP-Events" },
-  { name: "changelog", description: "Zeigt das neueste Update" },
-  { name: "status", description: "Ist der Server online? Wer spielt gerade?" },
-  { name: "ip", description: "Die Server-IP zum Kopieren" },
-  { name: "advent", description: "Adventskalender: Türchen von heute und Regeln" },
-  { name: "regeln", description: "Die wichtigsten Server-Regeln" },
-  { name: "wiki", description: "Link zu einem Wiki-Thema", options: [{ type: 3, name: "thema", description: "Thema", required: false, choices: [
-    ["Währungen", "waehrung"], ["Shop", "shop"], ["Crates & Keys", "crates"], ["Clans", "clans"], ["Ränge", "raenge"], ["Kits", "kits"], ["Weihnachten", "weihnachten"], ["Regeln", "regeln"],
-  ].map(([name, value]) => ({ name, value })) }] },
-  { name: "top", description: "Bestenliste", options: [{ type: 3, name: "kategorie", description: "Welche Liste?", required: true, choices: [
-    ["Geld", "money"], ["Kills", "kills"], ["Stars", "crystals"], ["Gems", "gems"], ["Spielzeit", "playtime"], ["Tode", "deaths"],
-  ].map(([name, value]) => ({ name, value })) }] },
-  { name: "hilfe", description: "Alle Befehle des XuroBots" },
-  { name: "season", description: "Infos zur aktuellen Season" },
-  { name: "raenge", description: "Alle 12 Ränge und ihre Vorteile" },
-  { name: "clans", description: "Die besten Clans" },
-  { name: "clan", description: "Infos zu einem Clan", options: [{ type: 3, name: "name", description: "Clan-Name", required: true }] },
-  { name: "vorschlag", description: "Reiche einen Vorschlag für den Server ein", options: [{ type: 3, name: "text", description: "Dein Vorschlag", required: true, max_length: 1500 }] },
-  { name: "umfrage", description: "Startet eine Umfrage mit Buttons", options: [
-    { type: 3, name: "frage", description: "Die Frage", required: true, max_length: 200 },
-    { type: 3, name: "option1", description: "Antwort 1", required: true, max_length: 80 }, { type: 3, name: "option2", description: "Antwort 2", required: true, max_length: 80 },
-    { type: 3, name: "option3", description: "Antwort 3", required: false, max_length: 80 }, { type: 3, name: "option4", description: "Antwort 4", required: false, max_length: 80 }, { type: 3, name: "option5", description: "Antwort 5", required: false, max_length: 80 },
-    { type: 4, name: "minuten", description: "Laufzeit in Minuten (Standard: 1440 = 1 Tag)", required: false, min_value: 1, max_value: 20160 }] },
-  { name: "gewinnspiel", description: "Team: startet ein Gewinnspiel", default_member_permissions: "32", options: [
-    { type: 3, name: "preis", description: "Was gibt es zu gewinnen?", required: true, max_length: 200 },
-    { type: 4, name: "minuten", description: "Laufzeit in Minuten", required: true, min_value: 1, max_value: 20160 },
-    { type: 4, name: "gewinner", description: "Anzahl Gewinner (Standard 1)", required: false, min_value: 1, max_value: 10 }] },
-  { name: "ticketpanel", description: "Team: postet das Support-Ticket-Panel in diesen Kanal", default_member_permissions: "32" },
-  { name: "livestatus", description: "Team: postet einen Live-Status, der sich alle 5 Minuten aktualisiert", default_member_permissions: "32" },
-  { name: "ankuendigung", description: "Team: postet eine Ankündigung", default_member_permissions: "32", options: [
-    { type: 3, name: "titel", description: "Titel", required: true, max_length: 200 },
-    { type: 3, name: "text", description: "Text (\\n = neue Zeile)", required: true, max_length: 3500 },
-    { type: 5, name: "ping", description: "Rolle pingen?", required: false }] },
-  { name: "spieler", description: "Statistiken eines Spielers", options: [{ type: 3, name: "name", description: "Minecraft-Name", required: true }] },
-];
+// Der Server-Bot ist der Repo XuroBot. Dieser Webhook-Bot hat bewusst keine Slash-Befehle mehr;
+// ein "register" schickt eine leere Liste und entfernt damit alle alten Befehle.
+export const COMMANDS = [];
 
 export async function registerCommands() {
   const app = env("DISCORD_APP_ID");
