@@ -93,7 +93,7 @@ const handlers = {
   },
   async season() {
     return reply({ title: "👑 " + env("SEASON_NAME", "Season 2 · Die Krone der Leere"), color: COLOR.main, url: site() + "/season",
-      description: "Neue Season, neues Glück: Geld, Stars, Stats und Upgrades starten bei allen von vorn. Ränge, Gems und Homes bleiben.\nAlle Infos: " + site() + "/season" });
+      description: "Neue Season, neues Glück: Alles startet bei allen von vorn: Geld, Stars, Stats, Ränge, Homes, Clans, Endertruhe und Inventar. Nur deine Gems bleiben.\nAlle Infos: " + site() + "/season" });
   },
   async raenge() {
     return reply({ title: "🏅 Die 12 Ränge", color: COLOR.main, url: site() + "/wiki#raenge", description:
