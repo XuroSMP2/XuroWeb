@@ -35,6 +35,12 @@
     Cache-Control = "public, max-age=3600"
 
 
+[[redirects]]
+  from = "/client"
+  to = "/mods"
+  status = 301
+  force = true
+
 # Downloads: Die Adresse bleibt auf dieser Seite, die Datei kommt direkt aus dem neuesten Release.
 [[redirects]]
   from = "/client/XuroClient-Windows.zip"
