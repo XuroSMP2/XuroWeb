@@ -15,11 +15,11 @@
 #oberflaeche{--bg-l:linear-gradient(180deg,#501886 0,#3c1066 46%,#340e57 100%);padding-top:clamp(44px,7vw,84px)}
 #events{--bg-l:#310d52}
 #features{--bg-l:#2a0a46}
-#client{--bg-l:#23083a}
+#mods{--bg-l:#23083a}
 #beitreten{--bg-l:#1c062f}
 #fragen{--bg-l:#150422}
 /* Funkelnde Erze: kleine Pixel-Glinte, nach unten mehr und heller */
-#features .in:before,#client .in:before,#beitreten .in:before,#fragen .in:before{content:"";position:absolute;width:8px;height:8px;left:6%;top:14%;background:var(--ice);opacity:.55;
+#features .in:before,#mods .in:before,#beitreten .in:before,#fragen .in:before{content:"";position:absolute;width:8px;height:8px;left:6%;top:14%;background:var(--ice);opacity:.55;
  box-shadow:210px 120px 0 var(--cobalt),520px -10px 0 var(--ice),760px 90px 0 var(--amy),980px 300px 0 var(--cobalt),90px 380px 0 var(--amy),420px 470px 0 var(--ice),860px 520px 0 var(--cobalt);pointer-events:none}
 .layer .in{position:relative}
 /* Hero */
