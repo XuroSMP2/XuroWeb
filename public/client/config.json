@@ -1,20 +1,20 @@
 {
-  "serverName": "XuroSMP",
+  "serverName": "SquizyySMP",
   "serverHost": "xurosmp.daronlo.com",
   "serverPort": 25565,
   "discord": "https://discord.gg/snQvzggK7q",
   "website": "https://xurosmp.daronlo.com",
   "news": [
     {
-      "title": "Willkommen im XuroClient",
-      "text": "Der Launcher installiert Minecraft, Fabric und erlaubte Mods für dich und verbindet dich mit XuroSMP.",
+      "title": "Willkommen im SquizyyClient",
+      "text": "Der Launcher installiert Minecraft, Fabric und erlaubte Mods für dich und verbindet dich mit SquizyySMP.",
       "date": ""
     }
   ],
   "packs": [
     {
       "id": "xurosmp",
-      "name": "XuroSMP Standard",
+      "name": "SquizyySMP Standard",
       "desc": "Das empfohlene Pack: mehr FPS, Sprachchat und freie Sicht im Kampf.",
       "entries": [
         {

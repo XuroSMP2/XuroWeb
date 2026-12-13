@@ -1,4 +1,4 @@
-# XuroSMP Website
+# SquizyySMP Website
 
 Seiten: `/` Start · `/events` · `/stats` (Bestenlisten) · `/wiki` · `/admin` (Login, Events + Banner verwalten)
 

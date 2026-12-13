@@ -1,4 +1,4 @@
-// XuroSMP Stats-Proxy: holt Daten aus der SMPCore Web-API des Minecraft-Servers.
+// SquizyySMP Stats-Proxy: holt Daten aus der SMPCore Web-API des Minecraft-Servers.
 // Der API-Key bleibt hier serverseitig und gelangt nie in den Browser.
 // Zwei Wege (beide nutzbar, Push hat Vorrang):
 //  1) PUSH (empfohlen): Das Plugin sendet die Daten an /api/ingest (ingest.mjs), sie liegen in Netlify Blobs.

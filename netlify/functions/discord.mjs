@@ -44,7 +44,7 @@ const handlers = {
     const s = await snapshot(store);
     if (s?.status && Date.now() - s.receivedAt < 15 * 60e3) {
       const names = (s.online || []).map((p) => p.name || p).slice(0, 20).join(", ");
-      return reply({ title: "🟢 XuroSMP ist online", color: COLOR.ok, fields: [
+      return reply({ title: "🟢 SquizyySMP ist online", color: COLOR.ok, fields: [
         { name: "Spieler", value: `${s.status.online ?? 0}/${s.status.max ?? "?"}`, inline: true }, { name: "IP", value: `\`${IP()}\``, inline: true },
         ...(names ? [{ name: "Gerade online", value: names }] : []),
       ] });
@@ -52,8 +52,8 @@ const handlers = {
     try {
       const r = await fetch(`https://api.mcstatus.io/v2/status/java/${IP()}`, { signal: AbortSignal.timeout(2200) });
       const d = await r.json();
-      if (d.online) return reply({ title: "🟢 XuroSMP ist online", color: COLOR.ok, fields: [{ name: "Spieler", value: `${d.players?.online ?? 0}/${d.players?.max ?? "?"}`, inline: true }, { name: "Version", value: d.version?.name_clean || "?", inline: true }, { name: "IP", value: `\`${IP()}\``, inline: true }] });
-      return reply({ title: "🔴 XuroSMP ist gerade offline", color: COLOR.bad, description: "Wir sind gleich wieder da." });
+      if (d.online) return reply({ title: "🟢 SquizyySMP ist online", color: COLOR.ok, fields: [{ name: "Spieler", value: `${d.players?.online ?? 0}/${d.players?.max ?? "?"}`, inline: true }, { name: "Version", value: d.version?.name_clean || "?", inline: true }, { name: "IP", value: `\`${IP()}\``, inline: true }] });
+      return reply({ title: "🔴 SquizyySMP ist gerade offline", color: COLOR.bad, description: "Wir sind gleich wieder da." });
     } catch { return reply({ title: "❔ Status unbekannt", color: COLOR.warn, description: `IP: \`${IP()}\`` }); }
   },
   async ip() { return reply({ title: "🌐 Server-IP", description: `\`\`\`${IP()}\`\`\`Java und Bedrock (Bedrock-Namen beginnen mit \`.\`)`, color: COLOR.main }); },
@@ -71,7 +71,7 @@ const handlers = {
   },
   async wiki(store, i) {
     const t = opt(i, "thema");
-    return reply({ title: "📖 XuroSMP Wiki", color: COLOR.main, url: site() + "/wiki" + (t ? "#" + t : ""), description: t ? `**${WIKI[t] || t}**\n${site()}/wiki#${t}` : `Alles zum Server: ${site()}/wiki` });
+    return reply({ title: "📖 SquizyySMP Wiki", color: COLOR.main, url: site() + "/wiki" + (t ? "#" + t : ""), description: t ? `**${WIKI[t] || t}**\n${site()}/wiki#${t}` : `Alles zum Server: ${site()}/wiki` });
   },
   async top(store, i) {
     const k = opt(i, "kategorie"), s = await snapshot(store);
@@ -83,7 +83,7 @@ const handlers = {
       description: rows.map((p, n) => `${medal[n] || `**${n + 1}.**`} ${p.name} – ${fmt(p)}`).join("\n") });
   },
   async hilfe() {
-    return reply({ title: "🤖 XuroBot", color: COLOR.main, url: site(), description: "Alles, was ich kann:", fields: [
+    return reply({ title: "🤖 SquizyyBot", color: COLOR.main, url: site(), description: "Alles, was ich kann:", fields: [
       { name: "Server", value: "`/status` `/ip` `/season` `/regeln` `/wiki` `/raenge`" },
       { name: "Spieler und Bestenlisten", value: "`/top` `/spieler` `/clans` `/clan`" },
       { name: "Events und News", value: "`/events` `/changelog` `/advent`" },

@@ -1,4 +1,4 @@
-// XuroSMP API: Events + Changelog + Banner + Discord-Sync (Netlify Blobs) und Admin-Login.
+// SquizyySMP API: Events + Changelog + Banner + Discord-Sync (Netlify Blobs) und Admin-Login.
 // Nötig in Netlify (Site configuration -> Environment variables): ADMIN_PASSWORD (und optional ADMIN_SECRET)
 import { getStore } from "@netlify/blobs";
 import * as D from "../lib/discord.mjs";
@@ -112,7 +112,7 @@ export default async (req) => {
       if (act === "register") return out({ ok: true, count: await D.registerCommands() });
       if (act === "test") {
         const c = D.channel("EVENTS"); if (!c) return out({ error: "DISCORD_EVENTS_CHANNEL_ID fehlt." }, 400);
-        await D.post(c, "", { title: "✅ Verbindung steht", description: "Der XuroSMP-Bot kann hier schreiben.", color: D.COLOR.ok });
+        await D.post(c, "", { title: "✅ Verbindung steht", description: "Der SquizyySMP-Bot kann hier schreiben.", color: D.COLOR.ok });
         return out({ ok: true });
       }
       if (act === "sync") {

@@ -74,7 +74,7 @@ const gwEmbed = (g) => ({
     { name: g.done ? "Beendet" : "Endet", value: `<t:${unix(g.end)}:R>`, inline: true }, { name: "Gewinner", value: g.done ? (g.winners.length ? g.winners.map((w) => `<@${w}>`).join(", ") : "niemand") : String(g.count), inline: true },
     { name: "Teilnehmer", value: String(g.users.length), inline: true },
   ],
-  footer: { text: "XuroSMP" },
+  footer: { text: "SquizyySMP" },
 });
 export async function gewinnspiel(store, i) {
   if (!isStaff(i)) return ephemeral("Das dürfen nur Team-Mitglieder.");
@@ -167,12 +167,12 @@ export async function purgeTickets(store) {
 const medal = ["🥇", "🥈", "🥉"];
 export function liveEmbed(snap) {
   const fresh = snap?.status && Date.now() - snap.receivedAt < 15 * 60e3;
-  if (!fresh) return { title: "🔴 XuroSMP", color: COLOR.bad, description: "Der Server ist gerade nicht erreichbar.", fields: [{ name: "IP", value: `\`${env("SERVER_IP", "xurosmp.daronlo.com")}\`` }], timestamp: new Date().toISOString(), footer: { text: "Aktualisiert alle 5 Minuten" } };
+  if (!fresh) return { title: "🔴 SquizyySMP", color: COLOR.bad, description: "Der Server ist gerade nicht erreichbar.", fields: [{ name: "IP", value: `\`${env("SERVER_IP", "xurosmp.daronlo.com")}\`` }], timestamp: new Date().toISOString(), footer: { text: "Aktualisiert alle 5 Minuten" } };
   const names = (snap.online || []).map((p) => p.name || p).slice(0, 25).join(", ");
   const top = (k, f) => (snap.top?.[k] || []).slice(0, 3).map((p, n) => `${medal[n]} ${p.name} · ${f(p.value ?? p[k] ?? 0)}`).join("\n") || "–";
   const num = (n) => Number(n || 0).toLocaleString("de-DE");
   return {
-    title: "🟢 XuroSMP ist online", url: site(), color: COLOR.ok,
+    title: "🟢 SquizyySMP ist online", url: site(), color: COLOR.ok,
     fields: [
       { name: "Spieler", value: `${snap.status.online ?? 0}/${snap.status.max ?? "?"}`, inline: true }, { name: "IP", value: `\`${env("SERVER_IP", "xurosmp.daronlo.com")}\``, inline: true }, { name: "Version", value: String(snap.status.version || "Java + Bedrock"), inline: true },
       { name: "Gerade online", value: names || "Niemand" },
@@ -204,7 +204,7 @@ export async function ankuendigung(store, i) {
   const role = env("DISCORD_PING_ROLE_ID");
   await dc("POST", `/channels/${i.channel_id}/messages`, {
     content: opt(i, "ping") && role ? `<@&${role}>` : undefined,
-    embeds: [{ title: cut(opt(i, "titel"), 256), description: cut(String(opt(i, "text")).replace(/\\n/g, "\n"), 3800), color: COLOR.main, footer: { text: "XuroSMP" }, timestamp: new Date().toISOString() }],
+    embeds: [{ title: cut(opt(i, "titel"), 256), description: cut(String(opt(i, "text")).replace(/\\n/g, "\n"), 3800), color: COLOR.main, footer: { text: "SquizyySMP" }, timestamp: new Date().toISOString() }],
     allowed_mentions: role ? { roles: [role] } : { parse: [] },
   });
   return ephemeral("Ankündigung gepostet.");

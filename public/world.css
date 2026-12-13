@@ -101,3 +101,5 @@
 .geode canvas{position:relative;height:100%;width:auto;max-width:100%;aspect-ratio:560/490;filter:drop-shadow(0 0 26px rgba(150,95,255,.5)) drop-shadow(0 14px 18px rgba(0,0,0,.45))}
 .xmas .geode:before{background:radial-gradient(closest-side,rgba(190,150,255,.5),rgba(190,150,255,0))}
 @media(max-width:900px){.geode canvas{height:auto;width:min(100%,360px)}}
+
+.herologo{display:block;width:min(560px,86vw);height:auto;margin:0 0 6px;filter:drop-shadow(0 0 22px rgba(148,47,255,.55))}

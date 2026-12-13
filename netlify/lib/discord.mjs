@@ -12,7 +12,7 @@ export const TYPES = {
 export async function dc(method, path, body) {
   const r = await fetch(API + path, {
     method,
-    headers: { authorization: "Bot " + env("DISCORD_BOT_TOKEN"), "content-type": "application/json", "user-agent": "XuroSMP-Bot (https://xurosmp.daronlo.com, 1.0)" },
+    headers: { authorization: "Bot " + env("DISCORD_BOT_TOKEN"), "content-type": "application/json", "user-agent": "SquizyySMP-Bot (https://xurosmp.daronlo.com, 1.0)" },
     body: body === undefined ? undefined : JSON.stringify(body),
     signal: AbortSignal.timeout(8000),
   });
@@ -34,12 +34,12 @@ export function eventEmbed(ev) {
   return {
     title: cut(`📅 ${ev.title}`, 256), url: site() + "/events", color,
     description: cut(ev.description, 1500) || undefined, fields,
-    footer: { text: `XuroSMP · ${label}` },
+    footer: { text: `SquizyySMP · ${label}` },
   };
 }
 
 /**
- * Changelog im XuroSMP-Design als Discord-Text (Markdown), Nachrichten à max. 1900 Zeichen, an Abschnittsgrenzen geteilt.
+ * Changelog im SquizyySMP-Design als Discord-Text (Markdown), Nachrichten à max. 1900 Zeichen, an Abschnittsgrenzen geteilt.
  * Aufbau (Gegenstück: parseDc in admin.html - Text aus Discord einfügen übernimmt alles automatisch):
  *   -# ━━━━ (Trennlinie)
  *   # 🆕 Ingame Changelog            Überschrift
@@ -91,7 +91,7 @@ export async function syncEvent(store, ev, { announce = true } = {}) {
   const e = m[ev.id] || {};
   const start = new Date(ev.start), end = ev.end ? new Date(ev.end) : new Date(+start + 2 * 3600e3);
   const body = {
-    name: cut(ev.title, 100), description: cut(ev.description || `XuroSMP-Event auf ${site()}/events`, 1000),
+    name: cut(ev.title, 100), description: cut(ev.description || `SquizyySMP-Event auf ${site()}/events`, 1000),
     scheduled_start_time: start.toISOString(), scheduled_end_time: end.toISOString(),
     privacy_level: 2, entity_type: 3, entity_metadata: { location: cut(ev.location || "xurosmp.daronlo.com", 100) },
   };
@@ -147,7 +147,7 @@ export async function removeChangelogMessage(c) {
 }
 
 // ---------- Slash-Befehle ----------
-// Der Server-Bot ist der Repo XuroBot. Dieser Webhook-Bot hat bewusst keine Slash-Befehle mehr;
+// Der Server-Bot ist der Repo SquizyyBot. Dieser Webhook-Bot hat bewusst keine Slash-Befehle mehr;
 // ein "register" schickt eine leere Liste und entfernt damit alle alten Befehle.
 export const COMMANDS = [];
 
