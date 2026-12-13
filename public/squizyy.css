@@ -39,3 +39,5 @@ footer{border-top:2px solid rgba(255,200,61,.35)!important}
 .dl a:hover{border-color:#ffd36a!important;box-shadow:0 0 24px rgba(255,200,61,.3)!important}
 h1 em,h2 em,.hero h1 em{background:linear-gradient(180deg,#f07bff,#a030f0 70%,#6a1fc8)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;-webkit-text-fill-color:transparent!important;font-style:inherit}
 .dl a .k{color:#ffe28a!important}
+.geode{display:flex;align-items:center;justify-content:center}
+.herologo{display:block;width:min(560px,92%);height:auto;filter:drop-shadow(0 0 28px rgba(177,75,255,.6)) drop-shadow(0 0 10px rgba(255,200,61,.4))}
