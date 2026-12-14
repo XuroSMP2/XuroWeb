@@ -50,10 +50,10 @@ export default async () => {
       if (snap?.top) {
         flags[wk] = 1; dirty = true;
         const medal = ["🥇", "🥈", "🥉"], nf = (n) => Number(n || 0).toLocaleString("de-DE");
-        const list = (k, f) => (snap.top[k] || []).slice(0, 3).map((x, n) => `${medal[n]} ${x.name} · ${f(x.value ?? x[k] ?? 0)}`).join("\n") || "–";
+        const list = (k, f, fld = k) => (snap.top[k] || []).slice(0, 3).map((x, n) => `${medal[n]} ${x.name} · ${f(x.value ?? x[fld] ?? 0)}`).join("\n") || "–";
         try {
           await post(nc, "", { title: "🏆 Wochenrückblick", url: site() + "/stats", color: COLOR.main, description: "So sieht die Rangliste am Sonntagabend aus:", fields: [
-            { name: "💰 Reichste Spieler", value: list("money", (v) => "$" + nf(v)), inline: true }, { name: "⚔️ Meiste Kills", value: list("kills", nf), inline: true }, { name: "⏱️ Meiste Spielzeit", value: list("playtime", (v) => Math.floor(v / 3600) + " Std"), inline: true },
+            { name: "💰 Reichste Spieler", value: list("money", (v) => "$" + nf(v)), inline: true }, { name: "⚔️ Meiste Kills", value: list("kills", nf), inline: true }, { name: "⏱️ Meiste Spielzeit", value: list("playtime", (v) => Math.floor(v / 3600) + " Std", "playtimeSeconds"), inline: true },
           ] });
         } catch (x) { console.error("Wochenrückblick:", x.message); }
       }

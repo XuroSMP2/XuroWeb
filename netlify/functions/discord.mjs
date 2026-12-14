@@ -77,7 +77,7 @@ const handlers = {
     const k = opt(i, "kategorie"), s = await snapshot(store);
     const rows = (s?.top?.[k] || []).slice(0, 10);
     if (!rows.length) return reply({ title: "🏆 Bestenliste", color: COLOR.warn, description: "Noch keine Serverdaten empfangen." });
-    const fmt = (p) => (k === "playtime" ? `${Math.floor((p.value ?? p[k] ?? 0) / 3600)} Std` : num(p.value ?? p[k] ?? 0));
+    const fmt = (p) => (k === "playtime" ? `${Math.floor((p.playtimeSeconds ?? p.value ?? p.playtime ?? 0) / 3600)} Std` : num(p.value ?? p[k] ?? 0));
     const medal = ["🥇", "🥈", "🥉"];
     return reply({ title: "🏆 Top 10 – " + { money: "Geld", kills: "Kills", crystals: "Stars", gems: "Gems", playtime: "Spielzeit", deaths: "Tode" }[k], color: COLOR.main, url: site() + "/stats",
       description: rows.map((p, n) => `${medal[n] || `**${n + 1}.**`} ${p.name} – ${fmt(p)}`).join("\n") });
@@ -127,7 +127,7 @@ const handlers = {
     if (!p) return text("Diesen Spieler kenne ich nicht (oder der Server hat noch keine Daten gesendet).", 64);
     const f = [["Geld", p.money, "$"], ["Kills", p.kills], ["Tode", p.deaths], ["Stars", p.crystals], ["Gems", p.gems]].filter((x) => x[1] !== undefined)
       .map(([name, v, pre]) => ({ name, value: (pre || "") + num(v), inline: true }));
-    if (p.playtime !== undefined) f.push({ name: "Spielzeit", value: Math.floor(p.playtime / 3600) + " Std", inline: true });
+    if (p.playtimeSeconds !== undefined || p.playtime !== undefined) f.push({ name: "Spielzeit", value: Math.floor((p.playtimeSeconds ?? p.playtime) / 3600) + " Std", inline: true });
     return reply({ title: "👤 " + p.name, color: COLOR.main, fields: f, url: site() + "/stats" });
   },
 };
